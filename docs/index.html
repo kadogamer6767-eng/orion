@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orion tanıtım sitesi</title>
+<meta name="description" content="Orion: kendi bilgisayarında çalışan, Türkçe konuşan yapay zeka asistanı. Sohbet eder, kod yazar, belge hazırlar; sohbetlerin evden çıkmaz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Lexend:wght@500;600&display=swap">
+<style>
+:root{color-scheme:dark;--gece:#2b1013;--koyu:#1d0a0d;--kil:#c9512f;--ates:#ef9066;--isik:#fff3ec;--buz:#bdeeff;--soluk:#e3bfb2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--gece);color:var(--isik);font:17px/1.55 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,"Segoe UI",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5.4vw,52px);font-weight:600}
+h2{font-size:clamp(28px,4vw,42px);font-weight:600}
+h3{font-size:20px;font-weight:500;line-height:1.25}
+p{margin:0;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--buz);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.ic{max-width:1180px;margin:auto}
+
+.kapak{position:relative;background:linear-gradient(#a93a22,#d9633c 48%,#f2a077 82%);min-height:min(780px,96vh);overflow:hidden;display:flex;flex-direction:column}
+.kapak nav{position:relative;z-index:2;display:flex;align-items:center;gap:8px 22px;padding:16px max(5vw,16px);flex-wrap:wrap}
+.kapak nav b{font:600 21px Lexend,sans-serif;display:flex;align-items:center;gap:10px;margin-right:auto}
+.kapak nav a{text-decoration:none;font-weight:600;padding:10px 0}
+.kapak nav a:hover{text-decoration:underline}
+.soz{position:relative;z-index:2;padding:clamp(20px,5vw,64px) max(5vw,16px) 0;max-width:700px}
+.soz p{font-size:19px;margin:18px 0 26px;max-width:40ch}
+.dugme{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--koyu);color:var(--isik);font-weight:700;text-decoration:none}
+.dugme:hover{background:#000}
+.ikili{display:flex;flex-wrap:wrap;gap:12px}.acikd{background:var(--isik);color:var(--koyu)}.acikd:hover{background:#fff}
+button.dugme{font:700 18px Figtree,sans-serif;border:0;cursor:pointer;min-height:58px;padding:0 32px}.dugme[aria-disabled]{opacity:.6;pointer-events:none}
+.indir{background:var(--kil)}.indir .ic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.indir p{margin:16px 0 24px}.indir #durum{margin:14px 0 0;min-height:1.5em;font-weight:600}
+.adim{margin:0;padding:8px 28px;list-style:none;background:var(--gece);border-radius:24px;counter-reset:a}
+.adim li{counter-increment:a;display:grid;grid-template-columns:44px minmax(0,1fr);padding:18px 0;border-bottom:1px solid #4a2226}.adim li:last-child{border:0}
+.adim li::before{content:counter(a);font:600 26px/1.2 Lexend,sans-serif;color:var(--buz)}.adim b{display:block;font:500 18px Lexend,sans-serif}
+.manzara{position:absolute;inset:0;width:100%;height:100%}
+.kayan{animation:kay 9s linear infinite;opacity:0}
+@keyframes kay{0%,86%{opacity:0;transform:translate(0,0)}88%{opacity:1}96%,100%{opacity:0;transform:translate(-260px,130px)}}
+.duman{animation:tut 7s ease-in-out infinite}
+@keyframes tut{0%{opacity:0;transform:translateY(16px)}35%{opacity:.5}100%{opacity:0;transform:translate(26px,-60px)}}
+.halka{transform-origin:927px 634px;animation:don 3s linear infinite}
+@keyframes don{to{transform:rotate(360deg)}}
+.yildiz{animation:goz 4s ease-in-out infinite}
+@keyframes goz{50%{opacity:.55}}
+
+.demo{background:var(--gece)}
+.demo .ic{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}
+.sekme{display:grid;gap:6px;margin-top:26px}
+.sekme button{font:inherit;text-align:left;color:var(--soluk);background:none;border:0;border-radius:16px;padding:14px 18px;cursor:pointer}
+.sekme button strong{display:block;color:var(--isik);font:500 18px Lexend,sans-serif}
+.sekme button:hover{background:#3a191d}
+.sekme button[aria-selected=true]{background:var(--kil);color:#fff}
+.pencere{height:540px;background:#262624;border-radius:20px;box-shadow:0 30px 60px #0007;overflow:hidden;display:flex;flex-direction:column;min-height:500px}
+.pencere header{display:flex;align-items:center;gap:10px;padding:13px 18px;border-bottom:1px solid #3d3d3a;font-weight:600}
+.pencere header span{margin-left:auto;font-size:14px;font-weight:400;color:#b3b0a8}
+#ekran>*{animation:gir .3s ease-out}
+@keyframes gir{from{opacity:0;transform:translateY(8px)}}
+#ekran{padding:20px 18px;flex:1;display:grid;gap:14px;align-content:start;font-size:16px;overflow-y:auto}
+.ben{justify-self:end;background:#141413;border-radius:16px;padding:10px 15px;max-width:88%}
+.arac{justify-self:start;background:#30302e;border-radius:10px;padding:7px 12px;font-size:14.5px;color:#cfccc3}
+.izin{background:#3b2a19;border:1px solid #b8742f;border-radius:14px;padding:14px 16px}
+.izin code{display:block;margin:8px 0 12px;background:#1a1a18;border-radius:8px;padding:8px 10px;font-size:14px;overflow-wrap:anywhere}
+.izin button,.tekrar{font:600 15px Figtree,sans-serif;min-height:44px;border:0;border-radius:10px;padding:0 18px;margin-right:6px;background:#ecebe6;color:#262624;cursor:pointer}
+.izin button+button{background:#4a3a28;color:#ecebe6}
+.izin button:hover{filter:brightness(1.12)}
+.cikti{background:#1a1a18;border-radius:10px;padding:12px 14px;font:14.5px/1.6 Consolas,monospace;white-space:pre-wrap}
+.dus{color:#b3b0a8}
+.alt{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}.alt .not{margin:0;flex:1 1 220px}
+.tekrar{background:#4a2226;color:var(--isik);margin:0}.tekrar:hover{background:#5d2c30}
+.yaz{margin:0 18px 18px;border:1px solid #4a4a46;border-radius:16px;padding:12px 16px;color:#a5a299;font-size:15px}
+.not{font-size:14px;color:var(--soluk);margin-top:12px}
+
+.neler{background:var(--kil)}
+.neler ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.neler li{grid-column:span 3;background:#b3431f;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end}
+.neler li:nth-child(1),.neler li:nth-child(2){grid-column:span 6}
+.neler li:nth-child(1){background:var(--gece)}.neler li:nth-child(2){background:var(--isik);color:var(--koyu)}
+.neler li .ornek{margin-bottom:22px;font-size:15.5px;display:grid;gap:8px}
+.ornek q{quotes:none;background:#4a2226;border-radius:14px;padding:9px 14px;justify-self:start}
+.ornek q:nth-child(even){justify-self:end;background:var(--kil)}
+.ornek pre{margin:0;background:#1d0a0d;color:#fff3ec;border-radius:14px;padding:14px 16px;font:14.5px/1.6 Consolas,monospace}
+.ornek pre i{color:#ef9066;font-style:normal}.ornek pre u{color:#bdeeff;text-decoration:none}
+.neler svg{display:block;width:60px;height:60px;margin-bottom:14px}
+.neler li p{margin-top:6px}
+
+.ev{background:#f2a077;color:var(--koyu)}
+.ev .ust{display:flex;gap:18px 40px;align-items:end;justify-content:space-between;flex-wrap:wrap}
+.ev .ust p{margin-top:14px}
+.anahtar{font:600 17px Figtree,sans-serif;display:flex;align-items:center;gap:14px;min-height:52px;border:0;border-radius:999px;background:var(--koyu);color:var(--isik);padding:0 22px 0 12px;cursor:pointer}
+.anahtar::before{content:"";width:50px;height:30px;border-radius:99px;background:radial-gradient(circle at 15px 50%,#fff3ec 10px,transparent 11px),#6b3a35}
+.anahtar[aria-checked=true]::before{background:radial-gradient(circle at 35px 50%,#1d0a0d 10px,transparent 11px),var(--buz)}
+.plan{display:grid;grid-template-columns:minmax(0,7fr) minmax(70px,1.6fr) minmax(0,4fr);align-items:center;margin-top:36px}
+.cati{height:74px;background:var(--koyu);clip-path:polygon(50% 0,100% 100%,0 100%)}
+.oda{background:var(--gece);color:var(--isik);border-radius:0 0 20px 20px;padding:26px;margin:0 22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.oda span{background:#4a2226;border-radius:12px;padding:13px 15px;line-height:1.35}
+.oda b,.dis b{display:block;font:500 17px Lexend,sans-serif}
+.hat{height:6px;border-radius:9px;background:repeating-linear-gradient(90deg,#a93a22 0 12px,transparent 12px 24px);opacity:.35;margin-top:74px}
+.acik .hat{opacity:1;animation:ak 1s linear infinite}
+@keyframes ak{to{background-position:24px 0}}
+.dis{margin-top:74px;background:#c9512f55;border-radius:20px;padding:24px}
+.acik .dis{background:var(--isik)}
+.dis p{margin-top:6px}
+.guven{background:var(--isik);color:var(--koyu)}
+.yol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border-radius:24px;overflow:hidden}
+.yol div{padding:28px 26px 32px}
+.yol div:nth-child(1){background:#ffd9c7}
+.yol div:nth-child(2){background:var(--ates)}
+.yol div:nth-child(3){background:var(--gece);color:var(--isik)}
+.yol p{margin-top:10px}
+
+.model{background:var(--koyu)}
+.model .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+dl{margin:26px 0 0}
+dt{font:500 20px Lexend,sans-serif;color:var(--ates)}
+dd{margin:2px 0 20px}
+.rakam{display:grid;grid-template-columns:1fr 1fr;gap:26px 20px;margin-top:26px}
+.rakam b{display:block;font:600 clamp(36px,5vw,54px)/1 Lexend,sans-serif;color:var(--buz)}
+
+.uzaktan{background:var(--ates);color:var(--koyu)}
+.uzaktan .ic{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.uzaktan p{margin-top:14px}
+.uzaktan .adim{color:var(--isik)}
+.baglan{background:var(--koyu);color:var(--isik);border-radius:24px;padding:26px;margin-top:26px;display:grid;gap:12px}
+.baglan label{font:500 18px Lexend,sans-serif}
+.baglan div{display:flex;gap:10px;flex-wrap:wrap}
+.baglan input{flex:1 1 240px;min-height:50px;border-radius:14px;border:2px solid #6b3a35;background:var(--gece);color:var(--isik);font:16px Figtree,sans-serif;padding:0 14px}
+.baglan input:focus{border-color:var(--buz);outline:none}
+.baglan button{font:700 17px Figtree,sans-serif;min-height:50px;border:0;border-radius:999px;padding:0 24px;background:var(--buz);color:var(--koyu);cursor:pointer}
+.baglan button:hover{background:#fff}
+#uzakSonuc{min-height:1.4em;color:var(--soluk);margin:0}
+@media(max-width:820px){.uzaktan .ic{grid-template-columns:minmax(0,1fr)}}
+.soru{background:var(--gece)}
+details{border-top:1px solid #6b3a35;padding:4px 0}
+details:last-of-type{border-bottom:1px solid #6b3a35}
+summary{cursor:pointer;font:500 19px/1.35 Lexend,sans-serif;padding:15px 0}
+details p{padding-bottom:18px;color:var(--soluk)}
+.soru h2{margin-bottom:28px}
+footer{background:var(--koyu);padding:28px max(5vw,16px);color:var(--soluk)}
+footer div{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+
+@media(max-width:820px){
+ .demo .ic,.model .ic,.indir .ic,.yol{grid-template-columns:minmax(0,1fr)}
+ .neler li,.neler li:nth-child(1),.neler li:nth-child(2){grid-column:span 6}
+ .kapak{min-height:0}.manzara{position:relative;height:540px;margin-top:-24px}
+ .plan{grid-template-columns:minmax(0,1fr)}.hat{width:6px;height:60px;margin:14px auto;background:repeating-linear-gradient(#a93a22 0 12px,transparent 12px 24px)}.dis{margin:0 22px}
+ @keyframes ak{to{background-position:0 24px}}
+}
+@media(max-width:520px){
+ .neler li,.neler li:nth-child(1),.neler li:nth-child(2){grid-column:1/-1}
+ .kapak nav{gap:0 14px}.kapak nav b{width:100%}.kapak nav a{font-size:14.5px}
+ .oda{margin:0 10px;padding:16px}.dis{margin:0 10px}.pencere{height:580px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="kapak">
+  <nav aria-label="Ana menü"><b><span class="logo"></span>Orion</b><a href="#dene">Nasıl çalışır</a><a href="#neler">Neler yapar</a><a href="#ev">Gizlilik</a><a href="#uzaktan">Uzaktan kullan</a><a href="#sorular">Sorular</a><a href="#indir">İndir</a></nav>
+  <div class="soz">
+    <h1>Evinde, kendi bilgisayarında yaşayan yapay zeka</h1>
+    <p>Orion sorularını cevaplar, kod yazar, belge hazırlar. Modeller bilgisayarında çalışır, sohbetlerin orada kalır.</p>
+    <div class="ikili"><a class="dugme" href="#indir">Windows için indir</a><a class="dugme acikd" href="#dene">İş başında gör</a></div>
+  </div>
+  <svg class="manzara" viewBox="0 0 1200 780" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Akşam göğünde Orion takımyıldızı, altında penceresinde bilgisayar ve kedi görünen ışıklı bir ev">
+    <defs><linearGradient id="isin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdeeff" stop-opacity=".55"/><stop offset="1" stop-color="#bdeeff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="cam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fdcf2"/><stop offset="1" stop-color="#e2f8ff"/></linearGradient></defs>
+    <g id="gok"></g>
+    <path class="kayan" d="M760 70l70-35-66 41z" fill="#fff3ec"/>
+    <path d="M0 520C140 470 260 500 400 530S700 470 860 470s250 40 340 20v290H0z" fill="#e07f58"/>
+    <path d="M0 575C180 520 300 560 470 590S800 530 960 515s180 10 240 30v235H0z" fill="#c25436"/>
+    <g fill="#93351f" id="uzak"></g>
+    <path d="M0 650c200-50 380-20 560 5s400-70 640-50v175H0z" fill="#7c2a22"/>
+    <g fill="#4a1b1c" id="agac"></g>
+    <g fill="#fff3ec"><circle class="duman" cx="1034" cy="440" r="11" opacity="0"/><circle class="duman" style="animation-delay:-2.4s" cx="1036" cy="438" r="15" opacity="0"/><circle class="duman" style="animation-delay:-4.8s" cx="1032" cy="436" r="9" opacity="0"/></g>
+    <path d="M1020 456h26v100h-26z" fill="#4a1b1c"/><path d="M1015 450h36v12h-36z" fill="#2b1013"/>
+    <path d="M848 570h220v155H848z" fill="#5a2320"/><path d="M1004 570h64v155h-64z" fill="#3d1513"/>
+    <path d="M848 576h220v14H848z" fill="#2b1013" opacity=".45"/>
+    <path d="M848 612h16M848 640h16M848 668h16M848 696h16M990 606h14M990 634h14M990 662h14M990 690h14" stroke="#4a1b1c" stroke-width="3"/>
+    <path d="M826 578L958 474l132 104z" fill="#2b1013"/><path d="M826 578L958 474l10 8-124 96z" fill="#ffb58f"/>
+    <circle cx="958" cy="540" r="13" fill="#ffd9a8"/><path d="M958 527v26M945 540h26" stroke="#2b1013" stroke-width="3"/>
+    <rect x="866" y="596" width="122" height="90" rx="5" fill="#2b1013"/><rect x="872" y="602" width="110" height="78" fill="url(#cam)"/>
+    <path d="M872 664h110v16H872z" fill="#7c2a22"/>
+    <rect x="898" y="614" width="58" height="40" rx="3" fill="#2b1013"/><rect x="902" y="618" width="50" height="31" fill="#fff3ec"/>
+    <circle class="halka" cx="927" cy="634" r="8" fill="none" stroke="#c9512f" stroke-width="3.6" stroke-dasharray="38 13" stroke-linecap="round"/>
+    <path d="M922 654h10v10h-10zM914 662h26v3h-26z" fill="#2b1013"/>
+    <path d="M960 664c-2-10 2-16 5-19l-1-8 5 4h4l5-4-1 8c3 4 5 10 4 19z" fill="#1d0a0d"/><path d="M981 660c9 0 9-9 5-12" fill="none" stroke="#1d0a0d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M860 684h134v7H860z" fill="#ffb58f"/>
+    <path d="M1018 638a18 18 0 0 1 36 0v87h-36z" fill="#1d0a0d"/><circle cx="1047" cy="686" r="2.8" fill="#ffb58f"/><circle cx="1036" cy="642" r="7" fill="#ffd9a8"/>
+    <path d="M0 722c260-36 500-8 700-4s340-18 500-6v70H0z" fill="#2b1013"/>
+    <path d="M872 716l-60 64h230l-60-64z" fill="url(#isin)"/>
+    <path d="M1020 718h34l30 62h-60z" fill="#5a2320"/>
+    <g stroke="#4a1b1c" stroke-width="5" stroke-linecap="round" id="cit"></g>
+  </svg>
+</header>
+
+<main>
+<section class="band demo" id="dene"><div class="ic">
+  <div>
+    <h2>Önce anlar, sonra planlar, çözer ve kontrol eder</h2>
+    <div class="sekme" role="tablist" aria-label="Örnekler" id="sekme"></div>
+  </div>
+  <div>
+    <div class="pencere"><header><span class="logo" style="margin:0"></span>Orion<span id="mod"></span></header>
+      <div id="ekran" role="tabpanel" aria-live="polite"></div><div class="yaz">Bir şey sor…</div></div>
+    <div class="alt"><p class="not">Ekranlar örnektir, gerçek Orion'a bağlı değildir. Hava durumu değerleri temsilidir.</p><button class="tekrar" id="tekrar">Baştan oynat</button></div>
+  </div>
+</div></section>
+
+<section class="band neler" id="neler"><div class="ic">
+  <h2>Tek pencerede altı yardımcı</h2>
+  <ul id="liste"></ul>
+</div></section>
+
+<section class="band ev acik" id="ev"><div class="ic">
+  <div class="ust"><div><h2>Sohbetlerin evden çıkmaz</h2><p>İnterneti aç, kapat ve neyin dışarı gittiğine bak.</p></div>
+  <button class="anahtar" id="net" role="switch" aria-checked="true">İnternet açık</button></div>
+  <div class="plan"><div><div class="cati"></div><div class="oda"><span><b>Yapay zeka modelleri</b>Cevaplar burada üretilir</span><span><b>Sohbetler</b>Diskinde saklanır</span><span><b>Dosyaların</b>Yüklenmez</span><span><b>Hafıza</b>İstediğinde silinir</span></div></div>
+  <div class="hat"></div><div class="dis" aria-live="polite"><b id="disB"></b><p id="disP"></p></div></div>
+</div></section>
+
+<section class="band guven" id="guven"><div class="ic">
+  <h2>Bilgisayarını etkileyecek işte önce sorar</h2>
+  <div class="yol">
+    <div><h3>Orion ne yapacağını gösterir</h3><p>Çalıştıracağı komutu veya proje klasörü dışında değiştireceği dosyayı bir kartta açıkça yazar.</p></div>
+    <div><h3>Riskliyse uyarır</h3><p>Silme ve sistem ayarı gibi işler kırmızı kartla gelir. Bunlara "hep izin ver" denemez.</p></div>
+    <div><h3>Kararı sen verirsin</h3><p>Hayır dersen o iş yapılmaz. Web sayfası okuduğu sohbette her komutu tek tek sorar.</p></div>
+  </div>
+</div></section>
+
+<section class="band model"><div class="ic">
+  <div><h2>İşe göre model seçer</h2>
+    <dl><dt>gpt-oss 20B</dt><dd>Kod ve zor problemler. En zekisi, biraz daha yavaş.</dd>
+    <dt>Qwen3 8B</dt><dd>Günlük sohbet ve kısa sorular. Hızlı cevap verir.</dd>
+    <dt>Qwen3-VL 8B</dt><dd>Fotoğraf, video ve ekran görüntüsü. Gören model budur.</dd></dl></div>
+  <div><h2>Ev bilgisayarı yeter</h2>
+    <div class="rakam"><div><b>8 GB</b>ekran kartı belleği</div><div><b>16 GB</b>RAM</div><div><b>20</b>token/saniye civarı, gpt-oss 20B ile</div><div><b>0 TL</b>aylık ücret</div></div>
+    <p class="not">Hız bu donanımda ölçüldü; başka bilgisayarda değişir. Elektrik ücrete dahil değildir.</p></div>
+</div></section>
+
+<section class="band uzaktan" id="uzaktan"><div class="ic">
+  <div><h2>Evden uzaktayken de Orion'a sor</h2>
+    <p>Orion evdeki bilgisayarında çalışmaya devam eder. Telefonundan veya okuldaki bir bilgisayardan Orion'un verdiği linki açar, şifrenle girersin. Cevaplar yine evdeki bilgisayarda üretilir.</p>
+    <form class="baglan" id="baglanForm">
+      <label for="uzakLink">Orion linkini yapıştır</label>
+      <div><input id="uzakLink" type="url" inputmode="url" autocomplete="off" placeholder="https://…trycloudflare.com"><button type="submit">Bağlan</button></div>
+      <p id="uzakSonuc" aria-live="polite"></p>
+    </form>
+    <p class="not" style="color:var(--koyu)">Uzaktan sadece sohbet açıktır. Dosyalar, komutlar ve ekran kontrolü sadece evdeki bilgisayarda çalışır.</p></div>
+  <ol class="adim">
+    <li><div><b>Evdeki bilgisayarda Orion açık olsun</b>Bilgisayar uyku moduna geçerse bağlantı kopar.</div></li>
+    <li><div><b>Linki al</b>Orion'da hesap menüsü → Uzaktan kullan → Kopyala. Link Orion her açıldığında değişir.</div></li>
+    <li><div><b>Şifren en az 8 karakter olsun</b>Daha kısa şifreyle internetten giriş yapılamaz. 5 yanlış denemede giriş bir süre kilitlenir.</div></li>
+    <li><div><b>Linki kimseyle paylaşma</b>Linki bulan biri şifre ekranını görür.</div></li>
+  </ol>
+</div></section>
+
+<section class="band soru" id="sorular"><div class="ic">
+  <h2>Sık sorulanlar</h2>
+  <details open><summary>İnternet olmadan çalışır mı?</summary><p>Evet. Sohbet, kod, belge ve resim inceleme internetsiz çalışır. İnternet düğmesi sadece haber, hava durumu gibi güncel bilgiler içindir ve kapatılabilir.</p></details>
+  <details><summary>İnternet açıkken ne gönderilir?</summary><p>Arama kelimeleri ve açılan sayfanın isteği gönderilir. Aynı sohbette dosyaların okunduysa Orion aramadan önce sana sorar.</p></details>
+  <details><summary>Telefondan kullanabilir miyim?</summary><p>Evet. Evde aynı ağdaysan tarayıcıdan, evden uzaktaysan Orion'un verdiği uzaktan linkle, şifrenle girersin. Telefonda sadece sohbet açıktır; kod ve bilgisayar kontrolü bilgisayarda kalır.</p></details>
+  <details><summary>Büyük internet yapay zekaları kadar zeki mi?</summary><p>Hayır. Ev bilgisayarına sığan modeller daha küçüktür ve hata yapabilir. Önemli bilgileri kontrol et, büyük projeleri parçalara böl.</p></details>
+</div></section>
+<section class="band indir" id="indir"><div class="ic">
+  <div><h2>Orion'u bilgisayarına kur</h2>
+    <p>Windows 10 veya 11 için. Tek dosyalık kurucu her şeyi hazırlar. Yapay zeka modelleri kurulumda ayrıca iner: küçük seçenek 5,2 GB, tam seçenek yaklaşık 24 GB.</p>
+    <a class="dugme" id="al" aria-disabled="true" target="_blank" rel="noopener">Kurucu hazırlanıyor</a><p id="durum">İndirme yakında açılacak.</p>
+    <p class="not">Kurucu dijital imzalı değildir, Windows açarken uyarı gösterebilir. İçinde kimsenin sohbeti, şifresi veya kişisel dosyası yoktur.</p></div>
+  <ol class="adim">
+    <li><div><b>Ollama'yı kur</b>Modelleri çalıştıran ücretsiz program: <a href="https://ollama.com/download" target="_blank" rel="noopener">ollama.com</a></div></li>
+    <li><div><b>OrionKur.exe dosyasını aç</b>Python gerekmez, yönetici izni istemez.</div></li>
+    <li><div><b>Modelini seç</b>Küçük veya tam seçenek. Masaüstüne kısayol koyar.</div></li>
+    <li><div><b>Orion'u aç</b>Kendi adını ve şifreni belirle.</div></li>
+  </ol>
+</div></section>
+</main>
+<footer><div><span>Orion, kendi bilgisayarında çalışan yapay zeka</span><a href="#dene">Örneklere dön</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.logo').forEach((e,i)=>e.innerHTML=`<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" style="display:block"><mask id="m${i}" maskUnits="userSpaceOnUse"><rect width="64" height="64" fill="#fff"/><circle cx="45" cy="19" r="11.5" fill="#000"/></mask><rect width="64" height="64" rx="17" fill="${i?'#c9512f':'#2b1013'}"/><circle cx="30" cy="34" r="14.5" fill="none" stroke="#fff3ec" stroke-width="7" mask="url(#m${i})"/><path d="M45 10Q47 17 54 19Q47 21 45 28Q43 21 36 19Q43 17 45 10Z" fill="#fff3ec"/></svg>`);
+
+// Takımyıldızın gerçek biçimi: yıldızların gökteki konumlarından
+const Y=[['Betelgeuse',0,-7.4,9],['Bellatrix',7.5,-6.35,7],['',5,-9.93,4],['',5.8,.3,6],['',4.75,1.2,6],['',3.6,1.94,6],['Saiph',1.86,9.67,6],['Rigel',10.2,8.2,10]]
+ .map(([a,x,y,r])=>[a,820+x*22,290+y*16,r]);
+const C=[[0,2],[1,2],[0,1],[0,5],[1,3],[3,4],[4,5],[5,6],[3,7]];
+let g='';
+for(let i=0;i<70;i++){const x=(i*389)%1200,y=(i*227)%470;g+=`<circle cx="${x}" cy="${y}" r="${1+i%3*.5}" fill="#fff3ec" opacity="${.3+i%4*.12}"/>`}
+g+='<g class="takim">'+C.map(([a,b])=>`<path d="M${Y[a][1]} ${Y[a][2]}L${Y[b][1]} ${Y[b][2]}" stroke="#fff3ec" stroke-width="2" opacity=".6"/>`).join('');
+g+=Y.map(([a,x,y,r],i)=>{const k=r*2,q=k*.2;return `<path class="yildiz" style="animation-delay:${-i*.7}s" d="M${x} ${y-k}Q${x+q} ${y-q} ${x+k} ${y}Q${x+q} ${y+q} ${x} ${y+k}Q${x-q} ${y+q} ${x-k} ${y}Q${x-q} ${y-q} ${x} ${y-k}Z" fill="#fff3ec"/>`+(a?`<text x="${i?x+k+4:x-k-84}" y="${y+5}" fill="#fff3ec" font-size="15" font-family="Figtree,sans-serif">${a}</text>`:'')}).join('');
+$('#gok').innerHTML=g+'</g>';
+const cam=(x,y,h)=>`<path d="M${x} ${y-h}l${h*.2} ${h*.36}h-${h*.1}l${h*.2} ${h*.34}h-${h*.12}l${h*.16} ${h*.3}h-${h*.68}l${h*.16}-${h*.3}h-${h*.12}l${h*.2}-${h*.34}h-${h*.1}z"/>`;
+$('#uzak').innerHTML=[[90,570,60],[130,562,78],[172,560,54],[610,592,50],[640,586,66],[1150,560,60]].map(a=>cam(...a)).join('');
+$('#agac').innerHTML=[[60,690,150],[130,700,110],[300,690,120],[420,700,90],[740,700,170],[800,712,120],[1130,706,190],[1180,712,130]].map(a=>cam(...a)).join('');
+$('#cit').innerHTML=[...Array(17)].map((_,i)=>`<path d="M${390+i*24} ${732-i*.6}v-34"/>`).join('')+'<path d="M382 712L782 702"/>';
+
+const ben=x=>`<div class="ben">${x}</div>`,yz=(b,x)=>`<div><b>${b}</b><br>${x}</div>`,ar=x=>`<div class="arac">✓ ${x}</div>`;
+const D=[
+ ['Problem çöz','Sonucu ikinci bir yoldan doğrular.','Chat',[ben("240 TL'lik ayakkabıya önce %25, sonra kalan fiyata %10 indirim yapılıyor. Kaç TL öderim?"),yz('1. Verilenler ve istenen','Fiyat 240 TL, iki indirim var. Son fiyat isteniyor.'),yz('2. Plan','İndirimleri sırayla uygula.'),yz('3. Çözüm','240 × 0,75 = 180 TL, 180 × 0,90 = <b>162 TL</b>'),yz('4. Kontrol','0,75 × 0,90 = 0,675 ve 240 × 0,675 = 162. Doğru.')]],
+ ['İnternette ara','Güncel bilgiyi bulur, kaynağını gösterir.','Chat, internet açık',[ben("Ankara'da yarın hava nasıl?"),ar('internette arandı: Ankara hava'),"<div>Yarın Ankara'da hava kapalı. En düşük <b>-1°C</b>, en yüksek <b>5°C</b>, yağış ihtimali %8. Kalın giyinmeni öneririm.</div>",'<div class="arac">Kaynak: Open-Meteo</div>']],
+ ['Kod yaz ve çalıştır','İzin kartı gelir. Düğmelere bas, ne olduğunu gör.','Code',[ben('Python ile çarpım tablosu yaz ve çalıştır'),'<div>7 için çarpım tablosu yazdıran kısa bir program hazırlıyorum.</div>',ar('oluşturuldu, kontrol temiz: tablo.py'),'<div class="izin"><b>Programı çalıştırmak istiyor</b><code>python tablo.py</code><button data-k="evet">İzin ver</button><button data-k="hayir">Reddet</button></div>']],
+ ['Belge hazırla','PDF veya Word dosyası olarak kaydeder.','Chat',[ben('Fotosentez hakkında kısa bir PDF hazırla'),'<div>Başlık, tanım, aşamalar ve özet bölümleri olan bir belge yazıyorum.</div>',ar('PDF oluşturuldu: fotosentez.pdf'),'<div>Belge hazır. <b>Belgeler\\Orion</b> klasörüne kaydettim.</div>']],
+ ['Hatırla','Bir kere söyle, sonraki sohbette de bilsin.','Chat',[ben('Bunu hatırla: kedimin adı Pamuk'),'<div>Hatırlayacağım: kedimin adı Pamuk</div>','<div class="dus">Yeni sohbet</div>',ben('Kedim için bir şiir yaz'),'<div>Pamuk uyur pencerede,<br>kuyruğu ay ışığında.<br>Bir mırıltı gecede,<br>ev ısınır yanında.</div>']]];
+$('#sekme').innerHTML=D.map((d,i)=>`<button role="tab" id="s${i}"><strong>${d[0]}</strong>${d[1]}</button>`).join('');
+const az=matchMedia('(prefers-reduced-motion:reduce)').matches,ek=$('#ekran');let su=0,za=[];
+const koy=h=>{ek.insertAdjacentHTML('beforeend',h);ek.scrollTop=ek.scrollHeight};
+const sec=(n,oyna)=>{su=n;za.forEach(clearTimeout);za=[];D.forEach((d,i)=>$('#s'+i).setAttribute('aria-selected',i===n));$('#mod').textContent=D[n][2];
+ ek.innerHTML='';if(!oyna||az){ek.innerHTML=D[n][3].join('');return}
+ D[n][3].forEach((h,i)=>{const z=i*1000;if(i&&!h.includes('class="ben"')&&!h.includes('"dus"'))za.push(setTimeout(()=>koy('<div class="dus bek">Düşünüyor…</div>'),z-650));
+  za.push(setTimeout(()=>{ek.querySelector('.bek')?.remove();koy(h)},z))})};
+D.forEach((d,i)=>$('#s'+i).onclick=()=>{sec(i,true);if(innerWidth<821)$('.pencere').scrollIntoView({block:'center',behavior:az?'auto':'smooth'})});$('#tekrar').onclick=()=>sec(su,true);sec(0);
+ek.onclick=e=>{const k=e.target.dataset.k;if(!k)return;e.target.closest('.izin').outerHTML=`<div class="arac">${k==='evet'?'✓ İzin verildi':'✕ Reddettin'}: python tablo.py</div>`;
+ koy(k==='evet'?`<div class="cikti">${[1,2,3,4,5].map(i=>`7 x ${i} = ${7*i}`).join('\n')}</div><div>Program çalıştı. İlk beş satır 7'şer artıyor, sonuçlar doğru.</div>`:'<div>Tamam, çalıştırmadım. Dosya yerinde duruyor; istersen önce kodu açıklayayım.</div>')};
+const net=a=>{$('#ev').classList.toggle('acik',a);$('#net').setAttribute('aria-checked',a);$('#net').textContent=a?'İnternet açık':'İnternet kapalı';
+ $('#disB').textContent=a?'Sadece arama çıkar':'Hiçbir şey çıkmaz';$('#disP').textContent=a?'Arama kelimeleri ve açılan sayfanın isteği gider. Dosyaların okunduysa önce sana sorar.':'Orion sohbet etmeye, kod yazmaya ve belge hazırlamaya devam eder. Sadece güncel bilgiyi bulamaz.'};
+$('#net').onclick=()=>net($('#net').getAttribute('aria-checked')!=='true');net(true);
+
+const s='fill="none" stroke="#fff3ec" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"';
+$('#liste').innerHTML=[
+ ['Sohbet eder','Soru cevaplar, konu anlatır, hikâye yazar, İngilizce çalıştırır.',`<path d="M8 10h44v32H28L16 52V42H8z" fill="#2b1013"/><path d="M18 21h24M18 30h15" ${s}/>`],
+ ['Kod yazar','Oyun, site ve Python programı yapar; yazdığını kontrol edip hatasını düzeltir.',`<rect x="5" y="9" width="50" height="42" rx="6" fill="#2b1013"/><path d="M23 22l-9 8 9 8M37 22l9 8-9 8" ${s}/>`],
+ ['Belge hazırlar','Ödev, mektup veya planı PDF ya da Word dosyası olarak kaydeder.',`<path d="M13 5h24l11 11v39H13z" fill="#2b1013"/><path d="M37 5v11h11z" fill="#ef9066"/><path d="M21 27h19M21 35h19M21 43h11" ${s}/>`],
+ ['Görür','Fotoğraf ve videoya bakar, içindekileri anlatır.',`<path d="M3 30Q30 2 57 30Q30 58 3 30z" fill="#2b1013"/><circle cx="30" cy="30" r="10" fill="#bdeeff"/><circle cx="30" cy="30" r="4.5" fill="#2b1013"/>`],
+ ['Bilgisayarı kullanır','Açarsan ekranı görür, izninle fare ve klavyeyi kullanır.',`<rect x="4" y="8" width="52" height="34" rx="5" fill="#2b1013"/><path d="M20 52h20M30 42v10" ${s}/><path d="M26 15l16 12-8 1-4 7z" fill="#fff3ec"/>`],
+ ['Hatırlar','"Bunu hatırla" dediğini sonraki sohbetlerde de bilir. Şifreleri kaydetmez.',`<path d="M14 5h32v50L30 43 14 55z" fill="#2b1013"/><path d="M30 13Q32 23 41 25Q32 27 30 37Q28 27 19 25Q28 23 30 13z" fill="#fff3ec"/>`]
+].map(([a,b,c],i)=>`<li>${i===0?'<div class="ornek" aria-hidden="true"><q>Kara delik nedir?</q><q>Işığın bile kaçamadığı, çok yoğun bir yer.</q><q>Bunu bir çocuğa anlatır gibi söyle</q></div>':i===1?'<div class="ornek" aria-hidden="true"><pre><i>def</i> <u>selamla</u>(ad):\n    <i>return</i> f"Merhaba {ad}"\n\n<u>print</u>(selamla("Orion"))</pre></div>':`<svg viewBox="0 0 60 60" aria-hidden="true">${c}</svg>`}<h3>${a}</h3><p>${b}</p></li>`).join('');
+$('#baglanForm').onsubmit=e=>{e.preventDefault();const v=$('#uzakLink').value.trim(),o=$('#uzakSonuc');
+ let u;try{u=new URL(v)}catch{o.textContent='Bu bir link değil. Orion\'dan kopyaladığın linki yapıştır.';return}
+ if(u.protocol!=='https:'||!/^[a-z0-9-]+\.trycloudflare\.com$/.test(u.hostname)){o.textContent='Bu bir Orion uzaktan linki değil. Link https:// ile başlayıp trycloudflare.com ile bitmeli.';return}
+ o.textContent='Açılıyor… Açılmazsa evdeki Orion kapalı olabilir veya link değişmiş olabilir.';window.open(u.origin+'/','_blank','noopener')};
+// Kurucu yüklenince bağlantısı buraya yazılır; boşken düğme kapalı görünür
+const KURUCU='https://github.com/kadogamer6767-eng/orion/releases/latest/download/OrionKur.exe';
+if(KURUCU){const a=$('#al');a.href=KURUCU;a.removeAttribute('aria-disabled');a.textContent='OrionKur.exe dosyasını indir';$('#durum').textContent=''}
+}
+</script>
+</body>
+</html>
