@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Orion</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#2b1013;color:#fff3ec;font:17px/1.55 "Segoe UI",system-ui,sans-serif;padding:24px;box-sizing:border-box}
+main{max-width:420px;text-align:center}
+h1{font-size:26px;margin:18px 0 8px;font-weight:600}
+p{margin:0 0 18px;color:#e3bfb2}
+.halka{width:44px;height:44px;margin:auto;border-radius:50%;border:5px solid #4a2226;border-top-color:#ef9066;animation:d 1s linear infinite}
+@keyframes d{to{transform:rotate(360deg)}}
+button{font:600 16px inherit;font-family:inherit;min-height:46px;border:0;border-radius:999px;padding:0 24px;background:#bdeeff;color:#1d0a0d;cursor:pointer}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.halka{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="halka" id="halka"></div>
+  <h1 id="baslik">Orion'a bağlanılıyor…</h1>
+  <p id="yazi">Evdeki bilgisayar kontrol ediliyor.</p>
+  <button id="tekrar" hidden>Tekrar dene</button>
+</main>
+<script>
+const $=s=>document.getElementById(s);
+function kapali(b,y){$('halka').hidden=true;$('baslik').textContent=b;$('yazi').textContent=y;$('tekrar').hidden=false}
+function canli(link){return new Promise(ok=>{const i=new Image(),t=setTimeout(()=>ok(false),9000);
+  i.onload=()=>{clearTimeout(t);ok(true)};i.onerror=()=>{clearTimeout(t);ok(false)};i.src=link+'/orion.png?t='+Date.now()})}
+async function baglan(){
+  $('halka').hidden=false;$('tekrar').hidden=true;$('baslik').textContent="Orion'a bağlanılıyor…";$('yazi').textContent='Evdeki bilgisayar kontrol ediliyor.';
+  let link='';
+  try{link=(await (await fetch('link.json?t='+Date.now(),{cache:'no-store'})).json()).link||''}catch{}
+  let u;try{u=new URL(link)}catch{}
+  if(!u||u.protocol!=='https:'||!/^[a-z0-9-]+\.trycloudflare\.com$/.test(u.hostname))
+    return kapali('Orion şu an kapalı','Evdeki bilgisayarda Orion açılınca bu adres kendiliğinden çalışır.');
+  if(await canli(u.origin)) return location.replace(u.origin+'/');
+  kapali('Orion şu an kapalı','Evdeki bilgisayar kapalı, uykuda veya Orion yeni açıldı. Yeni açıldıysa 1-2 dakika sonra tekrar dene.');
+}
+$('tekrar').onclick=baglan;baglan();
+</script>
+</body>
+</html>
