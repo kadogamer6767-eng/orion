@@ -16,6 +16,7 @@ p{margin:0 0 18px;color:#e3bfb2}
 @keyframes d{to{transform:rotate(360deg)}}
 button{font:600 16px inherit;font-family:inherit;min-height:46px;border:0;border-radius:999px;padding:0 24px;background:#bdeeff;color:#1d0a0d;cursor:pointer}
 [hidden]{display:none!important}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#262624}
 @media(prefers-reduced-motion:reduce){.halka{animation:none}}
 </style>
 </head>
@@ -38,8 +39,25 @@ async function baglan(){
   let u;try{u=new URL(link)}catch{}
   if(!u||u.protocol!=='https:'||!/^[a-z0-9-]+\.trycloudflare\.com$/.test(u.hostname))
     return kapali('Orion şu an kapalı','Evdeki bilgisayarda Orion açılınca bu adres kendiliğinden çalışır.');
-  if(await canli(u.origin)) return location.replace(u.origin+'/');
+  if(await canli(u.origin)) return ac(u.origin);
   kapali('Orion şu an kapalı','Evdeki bilgisayar kapalı, uykuda veya Orion yeni açıldı. Yeni açıldıysa 1-2 dakika sonra tekrar dene.');
+}
+/* Orion'un linki her açılışta değişir. Bu sayfa değişmez; o yüzden kişinin sohbetleri ve fotoğrafları burada, kendi tarayıcısının deposunda durur.
+   Depoyu sadece o an açılan Orion sayfası kullanabilir (adres ve pencere kontrol edilir). Hiçbir şey GitHub'a gönderilmez. */
+let vt;const kasa=()=>vt||=new Promise((ok,ret)=>{const a=indexedDB.open('orion_kasa',1);a.onupgradeneeded=()=>a.result.createObjectStore('k');a.onsuccess=()=>ok(a.result);a.onerror=()=>{vt=null;ret(a.error)}});
+async function depo(is,k,v){const d=await kasa();return new Promise((ok,ret)=>{const t=d.transaction('k',is==='al'?'readonly':'readwrite'),s=t.objectStore('k'),
+  i=is==='al'?s.get(k):is==='yaz'?s.put(v,k):s.delete(k);t.oncomplete=()=>ok(is==='al'?i.result:null);t.onerror=t.onabort=()=>ret(t.error)})}
+function ac(adres){
+  const f=document.createElement('iframe');f.title='Orion';f.allow='clipboard-write; fullscreen';
+  addEventListener('message',async e=>{
+    if(e.origin!==adres||e.source!==f.contentWindow||!e.data) return;
+    const m=e.data;
+    if(m.orion==='sahip'&&/^[\w-]{30,60}$/.test(m.jeton)) return location.replace(adres+'/#j='+m.jeton);
+    if(m.orion!=='sor'||!['al','yaz','sil'].includes(m.is)||typeof m.k!=='string') return;
+    let c={orion:'cevap',no:m.no};try{c.v=await depo(m.is,m.k,m.v)}catch(h){c.hata=String(h&&h.message||h)}
+    f.contentWindow.postMessage(c,adres)});
+  f.src=adres+'/';document.body.appendChild(f);document.querySelector('main').hidden=true;document.title='Orion';
+  navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
 }
 $('tekrar').onclick=baglan;baglan();
 </script>
