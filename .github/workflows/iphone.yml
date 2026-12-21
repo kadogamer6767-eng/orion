@@ -1,0 +1,33 @@
+name: iPhone uygulaması
+on:
+  workflow_dispatch:
+  push:
+    paths: ["iphone/**", ".github/workflows/iphone.yml"]
+permissions:
+  contents: read
+jobs:
+  derle:
+    runs-on: macos-15
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - name: Derle
+        working-directory: iphone
+        run: |
+          xcodegen generate
+          set -o pipefail
+          xcodebuild -project Orion.xcodeproj -scheme Orion -configuration Release -sdk iphoneos \
+            -destination 'generic/platform=iOS' -derivedDataPath cikti \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build | tee derleme.txt | grep -E "error:|warning:|BUILD" || true
+          grep -q "BUILD SUCCEEDED" derleme.txt
+      - name: Paketle
+        working-directory: iphone
+        run: |
+          mkdir -p Payload
+          cp -R cikti/Build/Products/Release-iphoneos/Orion.app Payload/
+          zip -qry Orion.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Orion-iPhone
+          path: iphone/Orion.ipa
