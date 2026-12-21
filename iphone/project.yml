@@ -1,0 +1,33 @@
+name: Orion
+options:
+  bundleIdPrefix: com.orion
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Orion:
+    type: application
+    platform: iOS
+    sources: [Orion]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.orion.yerelai
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
+    info:
+      path: Orion/Info.plist
+      properties:
+        CFBundleDisplayName: Orion
+        CFBundleDevelopmentRegion: tr
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSPhotoLibraryAddUsageDescription: Orion'un yaptığı resimleri fotoğraflarına kaydetmek için.
+        ITSAppUsesNonExemptEncryption: false
