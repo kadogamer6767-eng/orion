@@ -2,7 +2,14 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#1f1e1d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Orion">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" href="ikon-maske.png">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <title>Orion</title>
@@ -17,10 +24,14 @@ p{margin:0 0 18px;color:#e3bfb2}
 button{font:600 16px inherit;font-family:inherit;min-height:46px;border:0;border-radius:999px;padding:0 24px;background:#bdeeff;color:#1d0a0d;cursor:pointer}
 [hidden]{display:none!important}
 iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#262624}
+#kur{position:fixed;inset:0 0 auto;height:60px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:0 12px;background:#1f1e1d;color:#ecebe6;font-size:14px;line-height:1.3;z-index:2}
+#kur img{width:36px;height:36px}#kur span{flex:1}#kur button{min-height:40px;padding:0 16px;font-size:14px;background:#d97757;color:#1d0f0a}#kur #kurKapat{background:none;color:#ecebe6;padding:0;width:40px;font-size:18px}
+.kurVar iframe{top:60px;height:calc(100% - 60px)}
 @media(prefers-reduced-motion:reduce){.halka{animation:none}}
 </style>
 </head>
 <body>
+<div id="kur" hidden><img src="ikon-192.png" alt=""><span id="kurYazi">Orion'u telefonuna uygulama olarak kur</span><button id="kurBtn">Kur</button><button id="kurKapat" aria-label="Kapat">✕</button></div>
 <main>
   <div class="halka" id="halka"></div>
   <h1 id="baslik">Orion'a bağlanılıyor…</h1>
@@ -36,6 +47,7 @@ async function baglan(){
   $('halka').hidden=false;$('tekrar').hidden=true;$('baslik').textContent="Orion'a bağlanılıyor…";$('yazi').textContent='Evdeki bilgisayar kontrol ediliyor.';
   let link='';
   try{link=(await (await fetch('link.json?t='+Date.now(),{cache:'no-store'})).json()).link||''}catch{}
+  if(!link&&!navigator.onLine) return kapali('İnternet yok','Telefonunun internetini açıp tekrar dene.');
   let u;try{u=new URL(link)}catch{}
   if(!u||u.protocol!=='https:'||!/^[a-z0-9-]+\.trycloudflare\.com$/.test(u.hostname))
     return kapali('Orion şu an kapalı','Evdeki bilgisayarda Orion açılınca bu adres kendiliğinden çalışır.');
@@ -56,9 +68,19 @@ function ac(adres){
     if(m.orion!=='sor'||!['al','yaz','sil'].includes(m.is)||typeof m.k!=='string') return;
     let c={orion:'cevap',no:m.no};try{c.v=await depo(m.is,m.k,m.v)}catch(h){c.hata=String(h&&h.message||h)}
     f.contentWindow.postMessage(c,adres)});
-  f.src=adres+'/';document.body.appendChild(f);document.querySelector('main').hidden=true;document.title='Orion';
+  f.src=adres+'/'+(kurulu?'#uygulama':'');document.body.appendChild(f);document.querySelector('main').hidden=true;document.title='Orion';
   navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{});
 }
+/* Telefona uygulama gibi kurma: Android'de tek düğme, iPhone'da Safari'nin paylaş menüsünden. */
+const kurulu=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true, iphone=/iPhone|iPad|iPod/.test(navigator.userAgent);
+let kurIste=null, kurSakli=false;try{kurSakli=localStorage.getItem('orion_kur_kapali')==='1'}catch{}
+function kurGoster(v){$('kur').hidden=!v;document.body.classList.toggle('kurVar',v)}
+if(iphone&&!kurulu&&!kurSakli){$('kurYazi').textContent='Kurmak için Safari\'de Paylaş ⬆ düğmesine, sonra "Ana Ekrana Ekle"ye bas';$('kurBtn').hidden=true;kurGoster(true)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();kurIste=e;if(!kurSakli)kurGoster(true)});
+addEventListener('appinstalled',()=>kurGoster(false));
+$('kurBtn').onclick=async()=>{if(!kurIste)return;const k=kurIste;kurIste=null;k.prompt();await k.userChoice;kurGoster(false)};
+$('kurKapat').onclick=()=>{kurGoster(false);try{localStorage.setItem('orion_kur_kapali','1')}catch{}};
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('tekrar').onclick=baglan;baglan();
 </script>
 </body>
